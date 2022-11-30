@@ -1,0 +1,17 @@
+{
+  "name": "@microkits/microservices",
+  "private": true,
+  "devDependencies": {
+    "@types/jest": "^28.1.0",
+    "@types/node": "^18.11.0",
+    "jest": "^28.1.0",
+    "lerna": "^6.0.1",
+    "ts-jest": "^28.0.3"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "dependencies": {
+    "@microkits/microbus": "^2.0.0-beta.19"
+  }
+}

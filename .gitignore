@@ -1,0 +1,16 @@
+# OS metadata
+.vscode
+.DS_Store
+Thumbs.db
+
+# Ignore built ts files
+**/dist
+
+# Dependency directory
+**/node_modules
+
+# Log files
+*.log
+
+# Coverage files
+**/coverage

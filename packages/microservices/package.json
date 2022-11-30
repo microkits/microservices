@@ -1,0 +1,21 @@
+{
+  "name": "@microkits/microservices",
+  "version": "0.0.1",
+  "author": "Guilherme Covre Dalleprane",
+  "license": "MIT",
+  "repository": "microkits/microbus",
+  "main": "dist/index.js",
+  "typings": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepublish": "yarn build",
+    "build": "tsc --build tsconfig.build.json",
+    "test": "jest --color"
+  },
+  "dependencies": {
+    "@microkits/microservices-client": "^0.0.1",
+    "@microkits/microservices-server": "^0.0.1"
+  }
+}
