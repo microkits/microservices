@@ -46,16 +46,12 @@ export class Instances {
     return found;
   }
 
-  private delete(filter: (instance: Instance) => boolean): Instance[] {
-    const found: Instance[] = [];
-
+  private delete(filter: (instance: Instance) => boolean): void {
     this.data.forEach((instance) => {
       if (filter(instance)) {
         this.data.delete(instance.getId());
       }
     });
-
-    return found;
   }
 
   has(id: string) {
