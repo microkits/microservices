@@ -4,6 +4,7 @@ import { Instances } from "./core/Instances";
 import { DiscoveryModule } from "./core/DiscoveryModule";
 import { ServiceNotAvailableError } from "./errors/ServiceNotAvailableError";
 import { Instance } from "./core/Instance";
+import { DiscoveryModuleOptions } from "./core/DiscoveryModule.types";
 
 export class Client {
   private readonly consumers: Map<string, unknown>;
@@ -72,7 +73,11 @@ export class Client {
     return consumer as T;
   }
 
-  addModule(module: DiscoveryModule) {
+  addDiscoveryModule(module: DiscoveryModule | DiscoveryModuleOptions) {
+    if (!(module instanceof DiscoveryModule)) {
+      module = new DiscoveryModule(module);
+    }
+
     module.on("connected", (instance: Instance) => {
       const services = Array.from(
         this.consumers.keys()

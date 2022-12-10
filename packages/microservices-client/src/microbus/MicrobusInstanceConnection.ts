@@ -6,7 +6,7 @@ export class MicrobusInstanceConnection implements InstanceConnection {
   constructor(
     private readonly id: string,
     private readonly microbus: Microbus
-  ) { }
+  ) {}
 
   async sendDispatchRequest(request: DispatchRequest, timeout: number): Promise<DispatchResponse> {
     const response = await this.microbus.send
@@ -37,9 +37,7 @@ export class MicrobusInstanceConnection implements InstanceConnection {
   async sendPingRequest(request: PingRequest, timeout: number): Promise<PingResponse> {
     const response = await this.microbus.send
       <PingRequest, PingResponse>({
-        payload: new Payload(Messages.PING_REQUEST, {
-          timestamp: Date.now()
-        }),
+        payload: new Payload(Messages.PING_REQUEST, request),
         receiver: this.id,
         timeout
       });

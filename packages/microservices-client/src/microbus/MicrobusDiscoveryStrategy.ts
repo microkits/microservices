@@ -1,26 +1,27 @@
 import { Microbus, Payload } from "@microkits/microbus";
 import { Messages, ServicesMessage } from "@microkits/microservices-protocol";
-import { InstanceDiscovery } from "../core/InstanceDiscovery";
+import { DiscoveryStrategy } from "../core/DiscoveryStrategy";
 
-export class MicrobusInstanceDiscovery extends InstanceDiscovery {
-
+export class MicrobusDiscoveryStrategy extends DiscoveryStrategy {
   constructor(private readonly microbus: Microbus) {
     super();
 
-    microbus.addHandler<ServicesMessage>
-      (Messages.DISCOVERY_RESPONSE, (request) => {
+    microbus.addListener<ServicesMessage>({
+      type: Messages.DISCOVERY_RESPONSE,
+      listener: (request) => {
         this.emit("connected", {
           id: request.sender,
           ...request.payload.body
         });
-      });
+      }
+    });
   }
 
   discover(services: string[], timeout: number = 5000) {
     const payload = new Payload(Messages.DISCOVERY_REQUEST, {
       services
     });
-    
+
     this.microbus.broadcast({
       timeout, payload
     });

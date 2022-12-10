@@ -10,37 +10,45 @@ export class MicrobusServerConnection extends ServerConnection {
     super();
     this.microbus = new Microbus(options);
 
-    this.microbus.addHandler<DiscoveryRequest, ServicesMessage>
-      (Messages.DISCOVERY_REQUEST, (request) => (
+    this.microbus.addListener<DiscoveryRequest, ServicesMessage>({
+      type: Messages.DISCOVERY_REQUEST,
+      listener: (request) => (
         this.discoveryRequestHandler?.(request.payload.body, request.sender)
           .then(response => (
             new Payload(Messages.DISCOVERY_RESPONSE, response)
           ))
-      ));
+      )
+    });
 
-    this.microbus.addHandler<DispatchRequest, DispatchResponse>
-      (Messages.DISPATCH_REQUEST, (request) => (
+    this.microbus.addListener<DispatchRequest, DispatchResponse>({
+      type: Messages.DISPATCH_REQUEST,
+      listener: (request) => (
         this.dispatchRequestHandler?.(request.payload.body, request.sender)
           .then(response => (
             new Payload(Messages.DISPATCH_RESPONSE, response)
           ))
-      ));
+      )
+    });
 
-    this.microbus.addHandler<PingRequest, PingResponse>
-      (Messages.PING_REQUEST, (request) => (
+    this.microbus.addListener<PingRequest, PingResponse>({
+      type: Messages.PING_REQUEST,
+      listener: (request) => (
         this.pingRequestHandler?.(request.payload.body, request.sender)
           .then(response => (
             new Payload(Messages.PING_RESPONSE, response)
           ))
-      ));
+      )
+    });
 
-    this.microbus.addHandler<HealthInfoRequest, HealthInfoResponse>
-      (Messages.HEALTH_REQUEST, (request) => (
+    this.microbus.addListener<HealthInfoRequest, HealthInfoResponse>({
+      type: Messages.HEALTH_REQUEST,
+      listener: (request) => (
         this.healthRequestHandler?.(request.payload.body, request.sender)
           .then(response => (
             new Payload(Messages.HEALTH_RESPONSE, response)
           ))
-      ));
+      )
+    });
   }
 
   async start(id?: string) {

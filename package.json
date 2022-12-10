@@ -12,6 +12,6 @@
     "packages/*"
   ],
   "dependencies": {
-    "@microkits/microbus": "^2.0.0-beta.19"
+    "@microkits/microbus": "^2.0.0-beta.20"
   }
 }
