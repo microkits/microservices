@@ -5,6 +5,7 @@ import { DiscoveryModule } from "./core/DiscoveryModule";
 import { ServiceNotAvailableError } from "./errors/ServiceNotAvailableError";
 import { Instance } from "./core/Instance";
 import { DiscoveryModuleOptions } from "./core/DiscoveryModule.types";
+import { InstanceNotFoundError } from "./errors/InstanceNotFoundError";
 
 export class Client {
   private readonly consumers: Map<string, unknown>;
@@ -116,6 +117,16 @@ export class Client {
 
     const timeout = this.dispatchTimeout;
     return instance.dispatch({ service, command, params, timeout });
+  }
+
+  async ping(id: string, timeout: number): Promise<number> {
+    const instance = this.instances.get(id);
+
+    if (instance == null) {
+      throw new InstanceNotFoundError(id);
+    }
+
+    return instance.ping({ timeout });
   }
 
   async start() {

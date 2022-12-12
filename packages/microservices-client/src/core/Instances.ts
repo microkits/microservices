@@ -54,11 +54,15 @@ export class Instances {
     });
   }
 
-  has(id: string) {
+  get(id: string): Instance {
+    return this.data.get(id);
+  }
+
+  has(id: string): boolean {
     return this.data.has(id)
   }
 
-  save(instance: Instance) {
+  save(instance: Instance): void {
     this.data.set(instance.getId(), instance);
   }
 
