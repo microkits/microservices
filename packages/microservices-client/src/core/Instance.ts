@@ -1,4 +1,3 @@
-
 import { MicroservicesError } from "../errors/MicroservicesError";
 import { InstanceConnection } from "./InstanceConnection";
 import { Service } from "./Service";
@@ -8,16 +7,17 @@ import {
   PingOptions,
   RefreshOptions
 } from "./Instance.types";
+import { Services } from "./Services";
 
 export class Instance {
-  private services: Map<string, Service>;
+  private services: Services;
   private health: InstanceHealth;
 
   constructor(
     private readonly id: string,
     private readonly connection: InstanceConnection
   ) {
-    this.services = new Map();
+    this.services = new Services();
   }
 
   getId() {
@@ -29,7 +29,7 @@ export class Instance {
   }
 
   addService(service: Service): Instance {
-    this.services.set(service.getName(), service);
+    this.services.save(service);
     return this;
   }
 
